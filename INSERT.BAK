@@ -1,0 +1,42 @@
+#include<stdio.h>
+#include<conio.h>
+
+void insert(int n,int a[]);
+void main()
+{
+	int n,a[100],i,j;
+	clrscr();
+
+	printf("Enter the number of element : ");
+	scanf("%d",&n);
+
+	printf("Enter %d elements into the array : ",n);
+	for(i=0;i<n;i++)
+		scanf("%d",&a[i]);
+
+	printf("\n Unsorted array : ");
+		for (j=0;j<n;j++)
+			printf("%d ", a[j]);
+
+	printf("\n Sorted array: ");
+	insert(n,a);
+	getch();
+}
+
+void insert (int n, int a[])
+{
+	int i,j,k,temp;
+	for (i=1;i<n;i++)
+	{
+		temp=a[i];
+		j=i-1;
+		while (j>=0 && a[j]>temp)
+		{
+			a[j+1]=a[j];
+			j--;
+		}
+		a[j+1]=temp;
+	}
+	for(k=0;k<n;k++)
+		printf("%d ",a[k]);
+}

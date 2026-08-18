@@ -1,0 +1,53 @@
+#include<stdio.h>
+#include<conio.h>
+void binary(int a[],int n, int search); // proto type
+void main()
+{
+	int a[100],search,i,n;
+	clrscr();
+	printf("Enter the range of Elemennts: ");
+	scanf("%d",&n);
+	
+	r=n-1; 
+	// the array starts from the 0 so and ends at ...N-1 so thats r(right). 
+	//No need to apply any logic for l(Left) 
+	
+	printf("Enter %d sorted numbers ",n);
+	for(i=0;i<n;i++)
+		scanf("%d",&a[i]);
+	
+	printf("Enter the number that you want to search: ");
+	scanf("%d",&search);
+	
+	binary(a,n,search);	//function call
+	getch();
+	
+}
+
+void binary(int a[],int n, int search)
+{	int m = (l+r)/2;
+	while(l<=r)
+	{
+		if(a[m]==search)
+		{
+			printf(" %d is found at %d position !",a[m],m+1);
+			break;
+		}
+		else if(a[m<search])
+		{
+			l=m+1;
+			break;
+		}
+		else if(a[m>search])
+		{
+			r=m-1;
+			break;
+		}
+		else
+		{
+			printf("The number is not into the list :(");
+			break;
+		
+	}
+	
+}
